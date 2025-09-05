@@ -1,0 +1,82 @@
+{
+  "projects": [
+    {
+      "id": "100ca7b4-aac5-4f32-bec5-f5078488280f",
+      "name": "03_Vertical_Slice_01",
+      "description": "Imported from markdown",
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z"
+    },
+    {
+      "id": "690f5e04-bcb5-4bc6-8407-464afb21ed61",
+      "name": "03_Vertical_Slice_02",
+      "description": "Imported from markdown",
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z"
+    },
+    {
+      "id": "d3d3c191-b6ed-4b25-b26c-5bef4b370c28",
+      "name": "03_Vertical_Slice_03",
+      "description": "Imported from markdown",
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "a06d3713-cfb9-434a-8692-c0991bd5504b",
+      "name": "BootstrapInfrastructure",
+      "details": "Initialize monorepo, DevContainer, CI/CD, and env scaffolding",
+      "projectId": "100ca7b4-aac5-4f32-bec5-f5078488280f",
+      "completed": false,
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z",
+      "priority": 5,
+      "status": "pending",
+      "tags": ["infra"],
+      "level": 0
+    },
+    {
+      "id": "d0f9c24a-1ef3-46eb-9495-5f1d4b8f6463",
+      "name": "Apply baseline extensions (pgcrypto, postgis) via a raw SQL migration",
+      "details": "AcceptanceCriteria:\n      - A migration file at `prisma/migrations/INIT_EXTENSIONS/migration.sql` contains `CREATE EXTENSION IF NOT EXISTS \\\"pgcrypto\\\";` and `CREATE EXTENSION IF NOT EXISTS \\\"postgis\\\";`.\n      - Running `pnpm exec prisma migrate deploy` applies the migration without errors and both extensions appear in the database (`\\\\dx`).\n      - Prisma schema updated as needed; `pnpm exec prisma generate` completes without errors.\n    FileReference:\n      - [prisma/migrations/INIT_EXTENSIONS/migration.sql](prisma/migrations/INIT_EXTENSIONS/migration.sql)\n    EdgeCasesAndErrors:\n      - Database user lacks privilege to create extensions, causing migration failure.\n      - Extensions already exist, ensure `IF NOT EXISTS` prevents errors.\n    ExampleData:\n      ```sql\n      -- prisma/migrations/INIT_EXTENSIONS/migration.sql\n      CREATE EXTENSION IF NOT EXISTS \"pgcrypto\";\n      CREATE EXTENSION IF NOT EXISTS \"postgis\";\n      ```",
+      "projectId": "100ca7b4-aac5-4f32-bec5-f5078488280f",
+      "parentId": "a06d3713-cfb9-434a-8692-c0991bd5504b",
+      "completed": true,
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z",
+      "priority": 3,
+      "complexity": 3,
+      "status": "completed",
+      "level": 1
+    },
+    {
+      "id": "d4d7bd16-64bb-4e5e-85e8-cc5155b960be",
+      "name": "Setup workspace layout and package.json workspaces",
+      "details": "AcceptanceCriteria:\n      - Root `package.json` defines workspaces for `packages/*` and `apps/*`.\n      - Running `pnpm install` within the DevContainer installs all workspaces without errors.\n      - `.devcontainer/devcontainer.json` loads successfully with the correct Node.js version and mounts the project workspace.\n    FileReference:\n      - [package.json](package.json)\n      - [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json)\n    EdgeCasesAndErrors:\n      - Workspace glob misconfiguration excludes some packages from installation.\n      - Syntax errors in `devcontainer.json` prevent container startup.\n    ExampleData:\n      ```json\n      // package.json\n      {\n        \"name\": \"sampo\",\n        \"version\": \"0.1.0\",\n        \"private\": true,\n        \"workspaces\": [\n          \"packages/*\",\n          \"apps/*\"\n        ]\n      }\n      ```",
+      "projectId": "690f5e04-bcb5-4bc6-8407-464afb21ed61",
+      "parentId": "a06d3713-cfb9-434a-8692-c0991bd5504b",
+      "completed": false,
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z",
+      "priority": 3,
+      "complexity": 3,
+      "status": "in-progress",
+      "level": 1
+    },
+    {
+      "id": "906d919a-8ac9-4b23-8e71-736cf3da0eb7",
+      "name": "Configure GitHub Actions and `.env.example`",
+      "details": "AcceptanceCriteria:\n      - `.github/workflows/ci.yml` exists with jobs for linting, testing, and building.\n      - Workflow completes successfully (exit code 0) on a fresh clone.\n      - `.env.example` lists all required environment variables for development and CI (e.g., `DATABASE_URL`, `API_KEY`).\n    FileReference:\n      - [.github/workflows/ci.yml](.github/workflows/ci.yml)\n      - [.env.example](.env.example)\n    EdgeCasesAndErrors:\n      - Missing or misspelled environment variables cause CI job failures.\n      - YAML syntax errors in workflow file stop the pipeline from running.\n    ExampleData:\n      ```env\n      # .env.example\n      DATABASE_URL=postgresql://user:password@localhost:5432/dbname\n      API_KEY=your-api-key-here\n      NODE_ENV=development\n      ```",
+      "projectId": "d3d3c191-b6ed-4b25-b26c-5bef4b370c28",
+      "parentId": "a06d3713-cfb9-434a-8692-c0991bd5504b",
+      "completed": false,
+      "createdAt": "2025-06-20T03:54:43.442Z",
+      "updatedAt": "2025-06-20T03:54:43.442Z",
+      "priority": 3,
+      "complexity": 3,
+      "status": "blocked",
+      "level": 1
+    }
+  ]
+}

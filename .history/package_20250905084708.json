@@ -1,0 +1,200 @@
+{
+  "name": "agentic-tools-statistics",
+  "displayName": "Task Analytics",
+  "description": "Analyze tasks.json files for project and milestone statistics",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentic-tools-statistics.analyzeTasksJson",
+        "title": "Analyze Tasks.json Statistics",
+        "category": "Task Analytics"
+      },
+      {
+        "command": "agentic-tools-statistics.showTaskDashboard",
+        "title": "Show Task Dashboard",
+        "category": "Task Analytics"
+      },
+      {
+        "command": "agentic-tools-statistics.refreshStats",
+        "title": "Refresh Task Statistics",
+        "category": "Task Analytics"
+      },
+      {
+        "command": "agentic-tools-statistics.openSettings",
+        "title": "Open Settings",
+        "category": "Task Analytics",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "agentic-tools-statistics.resetState",
+        "title": "Reset Saved Data",
+        "category": "Task Analytics",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "agentic-tools-statistics.analyzeTasksJson",
+          "when": "resourceFilename == tasks.json",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "agentic-tools-statistics.analyzeTasksJson"
+        },
+        {
+          "command": "agentic-tools-statistics.showTaskDashboard"
+        },
+        {
+          "command": "agentic-tools-statistics.refreshStats"
+        },
+        {
+          "command": "agentic-tools-statistics.openSettings"
+        },
+        {
+          "command": "agentic-tools-statistics.resetState"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "agentic-tools-statistics.refreshStats",
+          "when": "view == taskAnalyticsExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "agentic-tools-statistics.openSettings",
+          "when": "view == taskAnalyticsExplorer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "taskAnalytics": [
+        {
+          "id": "taskAnalyticsExplorer",
+          "name": "Statistics",
+          "when": "workspaceHasTasksJson",
+          "icon": "$(graph)"
+        },
+        {
+          "type": "webview",
+          "id": "taskAnalyticsDashboard", 
+          "name": "Dashboard",
+          "when": "workspaceHasTasksJson",
+          "icon": "$(dashboard)"
+        },
+        {
+          "type": "webview",
+          "id": "taskAnalyticsSettings",
+          "name": "Settings",
+          "icon": "$(settings-gear)"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "taskAnalytics",
+          "title": "Task Analytics",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Task Analytics",
+      "properties": {
+        "taskAnalytics.autoAnalyze": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically analyze tasks.json files when workspace is opened"
+        },
+        "taskAnalytics.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh statistics when tasks.json files change"
+        },
+        "taskAnalytics.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show task analytics information in the status bar"
+        },
+        "taskAnalytics.defaultTasksFile": {
+          "type": "string",
+          "default": "",
+          "description": "Default tasks.json file to analyze (relative to workspace root). Leave empty for auto-detection."
+        },
+        "taskAnalytics.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["**/node_modules/**", "**/.*/**"],
+          "description": "Glob patterns to exclude when searching for tasks.json files"
+        },
+        "taskAnalytics.includePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["**/tasks.json"],
+          "description": "Glob patterns to include when searching for tasks.json files"
+        },
+        "taskAnalytics.refreshInterval": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Automatic refresh interval in seconds (0 = disabled, only refresh on file changes)"
+        },
+        "taskAnalytics.completedStatuses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": ["completed", "done"],
+          "description": "Task statuses that should be considered as completed"
+        },
+        "taskAnalytics.dashboard.theme": {
+          "type": "string",
+          "enum": ["auto", "light", "dark"],
+          "default": "auto",
+          "description": "Dashboard theme preference"
+        },
+        "taskAnalytics.dashboard.showCharts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show charts and visual elements in the dashboard"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.102.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
