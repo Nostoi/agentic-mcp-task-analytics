@@ -2,14 +2,17 @@
   "name": "agentic-tools-statistics",
   "displayName": "Task Analytics",
   "description": "Analyze tasks.json files for project and milestone statistics",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.102.0"
   },
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:tasks.json",
+    "workspaceContains:.agentic-tools-mcp/tasks/tasks.json"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
@@ -84,14 +87,12 @@
         {
           "id": "taskAnalyticsExplorer",
           "name": "Statistics",
-          "when": "workspaceHasTasksJson",
           "icon": "$(graph)"
         },
         {
           "type": "webview",
           "id": "taskAnalyticsDashboard",
           "name": "Dashboard",
-          "when": "workspaceHasTasksJson",
           "icon": "$(dashboard)"
         },
         {
@@ -151,7 +152,8 @@
             "type": "string"
           },
           "default": [
-            "**/tasks.json"
+            "**/tasks.json",
+            "**/.agentic-tools-mcp/tasks/tasks.json"
           ],
           "description": "Glob patterns to include when searching for tasks.json files"
         },
@@ -208,7 +210,7 @@
     "typescript": "^5.8.3",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.5.2"
-    },
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Nostoi/agentic-mcp-task-analytics.git"
